@@ -99,7 +99,7 @@ class _AdvancedVideoDemoState extends State<AdvancedVideoDemo> {
         filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          color: color.withOpacity(0.2),
+          color: color.withValues(alpha: 0.2),
           child: Text(
             text,
             style: TextStyle(
@@ -218,7 +218,8 @@ class _AdvancedVideoDemoState extends State<AdvancedVideoDemo> {
                           'Auto Thumb',
                           () async {
                             final bytes = await _controller.generateThumbnail();
-                            if (bytes != null && mounted) {
+                            if (!context.mounted) return;
+                            if (bytes != null) {
                               showDialog(
                                 context: context,
                                 builder: (_) => AlertDialog(
@@ -251,6 +252,7 @@ class _AdvancedVideoDemoState extends State<AdvancedVideoDemo> {
                   const SizedBox(height: 12),
                   _buildActionButton(Icons.cast, 'Cast Discovery', () {
                     _controller.startCastingDiscovery().listen((devices) {
+                      if (!context.mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text('Found Devices: ${devices.join(", ")}'),
@@ -324,7 +326,7 @@ class _AdvancedVideoDemoState extends State<AdvancedVideoDemo> {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [Colors.amber.withOpacity(0.1), Colors.transparent],
+              colors: [Colors.amber.withValues(alpha: 0.1), Colors.transparent],
             ),
           ),
         ),
@@ -446,7 +448,7 @@ class _AdvancedVideoDemoState extends State<AdvancedVideoDemo> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: Colors.amber.withOpacity(0.1),
+          color: Colors.amber.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(

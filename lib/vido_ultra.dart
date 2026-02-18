@@ -3,7 +3,7 @@
 /// This package provides a unified API for multiple video engines (VLC, Native),
 /// supporting advanced features like RTSP, RTMP, snapshots, and track selection.
 /// Built with SOLID principles and architectural excellence.
-library vido_ultra;
+library;
 
 // Adapters
 export 'src/adapters/video_engine_adapter.dart';
