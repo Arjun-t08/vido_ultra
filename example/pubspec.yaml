@@ -1,0 +1,19 @@
+name: vido_ultra_example
+description: Demonstrates how to use the vido_ultra package.
+publish_to: 'none'
+
+environment:
+  sdk: ^3.10.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  vido_ultra:
+    path: ../
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
